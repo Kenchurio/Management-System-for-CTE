@@ -1,0 +1,775 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #f8fafc;
+    color: #1e293b;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Success Alert - Fixed at top center */
+.alert {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 400px;
+    max-width: 600px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: slideDownCenter 0.3s ease;
+    transition: opacity 0.5s ease;
+}
+
+/* Fixed animation that maintains center position */
+@keyframes slideDownCenter {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.alert i {
+    font-size: 20px;
+    color: #16a34a;
+    flex-shrink: 0;
+}
+
+.alert-success {
+    color: #16a34a;
+    font-size: 14px;
+    font-weight: 500;
+    flex: 1;
+}
+
+/* Header */
+.header,
+.page-header {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 24px;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0;
+}
+
+.header h1,
+.page-title {
+    color: #0f172a;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header h1 i {
+    color: #3b82f6;
+}
+
+.header .subtitle {
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.unread-badge {
+    background: #ef4444;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.9;
+    }
+}
+
+/* Mark All Button */
+.btn-mark-all {
+    padding: 10px 20px;
+    background: #3b82f6;
+    color: white !important;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-mark-all:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+    color: white !important;
+    text-decoration: none !important;
+}
+
+/* Notifications List */
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Notification Cards */
+.notification-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #e2e8f0;
+    position: relative;
+}
+
+.notification-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.notification-card:hover .delete-btn {
+    opacity: 1;
+}
+
+.notification-card.unread {
+    border-left: 4px solid #3b82f6;
+    background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+}
+
+.notification-card.read {
+    border-left: 4px solid #e2e8f0;
+    opacity: 0.85;
+}
+
+.notification-card.accepted {
+    background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%);
+    border-left: 4px solid #10b981;
+}
+
+/* Notification Content */
+.notification-content {
+    display: flex;
+    gap: 16px;
+    padding-right: 40px;
+}
+
+.notification-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #dbeafe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+    color: #3b82f6;
+}
+
+.notification-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 12px;
+}
+
+.notification-title {
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    line-height: 1.5;
+}
+
+.notification-title i.fa-circle,
+.unread-dot {
+    width: 10px;
+    height: 10px;
+    background: #3b82f6;
+    border-radius: 50%;
+    flex-shrink: 0;
+    font-size: 8px;
+    color: #3b82f6;
+}
+
+.notification-date {
+    color: #64748b;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.notification-date i {
+    font-size: 12px;
+    color: #3b82f6;
+}
+
+.notification-date strong {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.notification-message {
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-size: 14px;
+    word-wrap: break-word;
+}
+
+.notification-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Notification Actions */
+.notification-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-view {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.btn-view:hover {
+    background: #e2e8f0;
+    color: #334155;
+    transform: translateY(-1px);
+}
+
+.btn-accept {
+    background: #3b82f6;
+    color: white !important;
+}
+
+.btn-accept:hover {
+    background: #2563eb;
+    color: white !important;
+    transform: translateY(-1px);
+}
+
+/* Type Badges */
+.type-badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+    margin-top: 4px;
+}
+
+.type-admin_message,
+.type-badge.task-assigned {
+    background: rgba(59, 130, 246, 0.1);
+    color: #2563eb;
+}
+
+.type-deadline_added,
+.type-badge.deadline-added {
+    background: rgba(245, 158, 11, 0.1);
+    color: #d97706;
+}
+
+.type-task_assigned {
+    background: rgba(139, 92, 246, 0.1);
+    color: #7c3aed;
+}
+
+.type-badge.requirement {
+    background: #fce7f3;
+    color: #9f1239;
+}
+
+/* Task Link Button */
+.task-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #3b82f6;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+}
+
+.task-link:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    color: white;
+}
+
+/* Accept Button */
+.accept-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.accept-button:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    color: white;
+}
+
+/* Accepted Badge */
+.accepted-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: rgba(16, 185, 129, 0.1);
+    color: #059669;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Delete Button */
+.delete-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #ef4444;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    opacity: 0;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+    transform: scale(1.1);
+}
+
+button.del-confirm-btn {
+    cursor: pointer;
+}
+
+/* Delete Button Tooltip */
+.delete-btn::after {
+    content: 'Delete';
+    position: absolute;
+    top: -32px;
+    right: 0;
+    background: #0f172a;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.delete-btn:hover::after {
+    opacity: 1;
+    transition-delay: 0.3s;
+}
+
+/* See Previous Button */
+.see-previous-btn {
+    width: 100%;
+    padding: 14px 20px;
+    background: #f8fafc;
+    color: #64748b;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.see-previous-btn:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #475569;
+}
+
+/* Back Button */
+.back-button,
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: #3b82f6;
+    color: white !important;
+    text-decoration: none !important;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    margin-top: 24px;
+    border: none;
+    font-size: 14px;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+}
+
+.back-button:hover,
+.btn-back:hover {
+    background: #2563eb;
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    text-decoration: none !important;
+}
+
+.back-button-container {
+    text-align: center;
+    margin-top: 32px;
+}
+
+/* Empty State */
+.empty-state {
+    background: white;
+    padding: 60px 40px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+.empty-state i {
+    font-size: 64px;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.empty-state h2 {
+    color: #64748b;
+    margin-bottom: 8px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.empty-state p {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* Delete Confirmation Modal */
+.delete-confirm {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-confirm.active {
+    display: flex;
+}
+
+.confirm-dialog {
+    background: white;
+    padding: 32px;
+    border-radius: 16px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    animation: scaleIn 0.3s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.confirm-dialog h3 {
+    color: #0f172a;
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.confirm-dialog p {
+    color: #64748b;
+    margin-bottom: 24px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.confirm-yes {
+    flex: 1;
+    padding: 11px 20px;
+    background: #ef4444;
+    color: white !important;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none !important;
+    display: inline-block;
+    transition: all 0.2s ease;
+    font-size: 15px;
+    text-align: center;
+}
+
+.confirm-yes:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    color: white !important;
+    text-decoration: none !important;
+}
+
+.confirm-no {
+    flex: 1;
+    padding: 11px 20px;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    font-size: 15px;
+    text-align: center;
+}
+
+.confirm-no:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 0;
+    }
+
+    .header,
+    .page-header {
+        padding: 24px 20px;
+    }
+
+    .header h1,
+    .page-title {
+        font-size: 24px;
+        flex-wrap: wrap;
+    }
+
+    .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .btn-mark-all {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .notification-card {
+        padding: 20px;
+    }
+
+    .notification-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+
+    .notification-content {
+        padding-right: 36px;
+    }
+
+    .notification-header {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .notification-meta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .notification-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-action,
+    .task-link,
+    .accept-button {
+        flex: 1;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .delete-btn {
+        opacity: 1;
+        top: 16px;
+        right: 16px;
+        width: 32px;
+        height: 32px;
+    }
+
+    .confirm-dialog {
+        margin: 20px;
+        max-width: calc(100% - 40px);
+    }
+
+    .confirm-buttons {
+        flex-direction: column;
+    }
+
+    .confirm-yes,
+    .confirm-no {
+        width: 100%;
+    }
+
+    .alert {
+        min-width: auto;
+        max-width: calc(100% - 40px);
+        left: 20px;
+        right: 20px;
+        transform: none;
+    }
+
+    @keyframes slideDownCenter {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
